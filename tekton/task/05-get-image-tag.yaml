@@ -1,0 +1,23 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: get-image-tag
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  results:
+    - name: IMAGE_TAG
+      description: Generated image tag
+  steps:
+    - name: generate-tag
+      image: alpine/git
+      workingDir: $(workspaces.pvc-workspace.path)
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Generating image tag from git commit..."
+        TAG=$(git rev-parse --short HEAD)
+        echo -n "$TAG" > $(results.IMAGE_TAG.path)
+        echo "Generated tag: $TAG"

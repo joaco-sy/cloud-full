@@ -1,0 +1,27 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: dependency-check
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+      description: Workspace where the repo will be cloned
+  steps:
+    - name: dependency-check
+      image: owasp/dependency-check:latest
+      workingDir: $(workspaces.pvc-workspace.path)
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Starting Java dependencies (backend) & Node dependencies (frontend) scan..."
+        mkdir -p reports
+        /usr/share/dependency-check/bin/dependency-check.sh \
+          --project "frontend-backend-endtoend" \
+          --scan backend \
+          --scan frontend \
+          --format "ALL" \
+          --out reports \
+          --failOnCVSS 7
+        echo "Secret dependency-check completed successfully"

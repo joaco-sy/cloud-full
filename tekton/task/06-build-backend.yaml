@@ -1,0 +1,25 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: build-backend
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: IMAGE
+      description: Backend image name
+      type: string
+  steps:
+    - name: build-backend
+      image: quay.io/buildah/stable
+      securityContext:
+        privileged: true
+      workingDir: $(workspaces.pvc-workspace.path)/backend
+      script: |
+        #!/usr/bin/env bash
+        set -e
+        echo "Building backend container image..."
+        buildah bud -t $(params.IMAGE) .
+        echo "Backend image built successfully"

@@ -1,0 +1,51 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: grafana-prometheus-access
+subjects:
+- kind: ServiceAccount
+  name: grafana-instance-sa
+  namespace: openshift-operators
+roleRef:
+  kind: ClusterRole
+  name: cluster-monitoring-view
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: grafana-loki-application-access
+subjects:
+- kind: ServiceAccount
+  name: grafana-instance-sa
+  namespace: openshift-operators
+roleRef:
+  kind: ClusterRole
+  name: cluster-logging-application-view
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: grafana-loki-infrastructure-access
+subjects:
+- kind: ServiceAccount
+  name: grafana-instance-sa
+  namespace: openshift-operators
+roleRef:
+  kind: ClusterRole
+  name: cluster-logging-infrastructure-view
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: grafana-loki-audit-access
+subjects:
+- kind: ServiceAccount
+  name: grafana-instance-sa
+  namespace: openshift-operators
+roleRef:
+  kind: ClusterRole
+  name: cluster-logging-audit-view
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,56 @@
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.summary-card {
+  background: #1a1f27;
+  border: 1px solid #2a3142;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.summary-card:hover {
+  border-color: #b700ff;
+  background: #1f2430;
+}
+
+.card-label {
+  font-size: 0.875rem;
+  color: #8a9baa;
+  margin: 0 0 8px 0;
+}
+
+.card-amount {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.card-amount.positive {
+  color: #0bda76;
+}
+
+.card-amount.negative {
+  color: #fa6f38;
+}
+
+.card-trend {
+  font-size: 0.875rem;
+  color: #0bda76;
+  font-weight: 700;
+  margin: 16px 0 0 0;
+}
+
+.card-subtitle {
+  font-size: 0.75rem;
+  color: #7a8798;
+  margin: 16px 0 0 0;
+}

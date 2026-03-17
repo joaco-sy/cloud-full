@@ -1,0 +1,25 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: clone-repo
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+      description: Workspace where the repo will be cloned
+  params:
+    - name: repo-url
+      type: string
+      description: Git repository URL
+  steps:
+    - name: clone
+      image: ghcr.io/tektoncd/git-init:v0.40.2
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Cloning repository..."
+        git clone $(params.repo-url) $(workspaces.pvc-workspace.path)
+        echo "Repository cloned successfully"
+        cd $(workspaces.pvc-workspace.path)
+        git rev-parse HEAD

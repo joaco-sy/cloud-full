@@ -1,0 +1,43 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: trivy-image-scan
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: IMAGE_FRONTEND
+      type: string
+    - name: IMAGE_BACKEND
+      type: string
+    - name: SBOM_FRONTEND
+      type: string
+    - name: SBOM_BACKEND
+      type: string
+  steps:
+    - name: trivy-scan
+      image: aquasec/trivy:latest
+      workingDir: $(workspaces.pvc-workspace.path)
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Scanning frontend image..."
+        trivy image \
+          --severity HIGH,CRITICAL \
+          --exit-code 1 \
+          --format json \
+          --output trivy-frontend-report.json \
+          $(params.IMAGE_FRONTEND)
+        echo "Scanning backend image..."
+        trivy image \
+          --severity HIGH,CRITICAL \
+          --exit-code 1 \
+          --format json \
+          --output trivy-backend-report.json \
+          $(params.IMAGE_BACKEND)
+        echo "Scanning SBOM files..."
+        trivy sbom $(params.SBOM_FRONTEND)
+        trivy sbom $(params.SBOM_BACKEND)
+        echo "Trivy scan completed"

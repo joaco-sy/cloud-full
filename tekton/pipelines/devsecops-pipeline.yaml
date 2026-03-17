@@ -1,0 +1,134 @@
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: devsecops-pipeline
+  namespace: cicd
+spec:
+  params:
+    - name: repo-url
+    - name: image-frontend
+    - name: image-backend
+  description: >-
+    Pipeline donde todas las task son definidas 
+  workspaces:
+    - name: pvc-workspace
+    
+  tasks:
+  - name: clone
+    taskRef:
+      name: clone-repo
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+    params:
+      - name: repo-url
+        value: $(params.repo-url)
+
+  - name: secrets-scan
+    runAfter: ["clone"]
+    taskRef:
+      name: trufflehog-scan
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: dependency-check
+    runAfter: ["clone"]
+    taskRef:
+      name: dependency-check
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: sast
+    runAfter: ["dependency-check"]
+    taskRef:
+      name: sonarqube-scan
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: get-image-tag
+    runAfter: ["sast"]
+    taskRef:
+      name: get-image-tag
+    params:
+      - name: IMAGE
+        value: $(params.image-backend):$(tasks.get-image-tag.results.IMAGE_TAG)
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: build-backend
+    runAfter: ["sast"]
+    taskRef:
+      name: build-backend
+    params:
+      - name: IMAGE
+        value: $(params.image-backend):$(tasks.get-image-tag.results.IMAGE_TAG)
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: build-frontend
+    runAfter: ["sast"]
+    taskRef:
+      name: build-frontend
+    params:
+      - name: IMAGE
+        value: $(params.image-frontend):$(tasks.get-image-tag.results.IMAGE_TAG)
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: push-images
+    runAfter: ["build-backend", "build-frontend"]
+    taskRef:
+      name: push-image
+    params:
+      - name: IMAGE_FRONTEND
+        value: $(params.image-frontend):$(tasks.get-image-tag.results.IMAGE_TAG)
+      - name: IMAGE_BACKEND
+        value: $(params.image-backend):$(tasks.get-image-tag.results.IMAGE_TAG)
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: sbom-generation
+    runAfter: ["build-backend", "build-frontend"]
+    taskRef:
+      name: sbom-gen
+    params:
+      - name: IMAGE_FRONTEND
+        value: $(params.image-frontend)
+      - name: IMAGE_BACKEND
+        value: $(params.image-backend)
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: image-scan
+    runAfter: ["build-backend", "build-frontend"]
+    taskRef:
+      name: trivy-image-scan
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: image-signing
+    runAfter: ["build-backend", "build-frontend"]
+    taskRef:
+      name: image-signing
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+
+  - name: deploy-qa
+    runAfter: ["image-signing"]
+    taskRef:
+      name: deploy-qa
+    workspaces:
+      - name: pvc-workspace
+        workspace: pvc-workspace
+

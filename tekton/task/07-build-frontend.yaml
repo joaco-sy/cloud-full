@@ -1,0 +1,25 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: build-frontend
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: IMAGE
+      description: Frontend image name
+      type: string
+  steps:
+    - name: build-frontend
+      image: quay.io/buildah/stable
+      securityContext:
+        privileged: true
+      workingDir: $(workspaces.pvc-workspace.path)/frontend
+      script: |
+        #!/usr/bin/env bash
+        set -e
+        echo "Building frontend container image..."
+        buildah bud -t $(params.IMAGE) .
+        echo "Frontend image built successfully"

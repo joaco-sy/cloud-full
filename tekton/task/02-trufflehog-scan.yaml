@@ -1,0 +1,20 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: trufflehog-scan
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+      description: Workspace where the repo will be cloned
+  steps:
+    - name: trufflehog-scan
+      image: trufflesecurity/trufflehog:3.93.8
+      workingDir: $(workspaces.pvc-workspace.path)
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Starting TruffleHog secret scan..."
+        trufflehog filesystem . --fail
+        echo "Secret scan completed successfully"

@@ -1,0 +1,27 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: deploy-qa
+  namespace: cicd
+spec:
+  params:
+    - name: IMAGE_FRONTEND
+      type: string
+    - name: IMAGE_BACKEND
+      type: string
+  steps:
+    - name: deploy
+      image: bitnami/kubectl:latest
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Deploying backend to QA environment..."
+        kubectl set image deployment/backend \
+          backend=$(params.IMAGE_BACKEND) \
+          -n backend
+        echo "Deploying frontend to QA environment..."
+        kubectl set image deployment/frontend \
+          frontend=$(params.IMAGE_FRONTEND) \
+          -n frontend
+        echo "Deployment completed successfully"

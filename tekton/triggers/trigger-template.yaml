@@ -1,0 +1,36 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: devsecops-template
+  namespace: cicd
+
+spec:
+  params:
+    - name: repo-url
+    - name: image-frontend
+    - name: image-backend
+
+  resourcetemplates:
+    - apiVersion: tekton.dev/v1
+      kind: PipelineRun
+      metadata:
+        generateName: devsecops-run-
+        namespace: cicd
+      spec:
+        pipelineRef:
+          name: devsecops-pipeline
+
+        params:
+          - name: repo-url
+            value: $(tt.params.repo-url)
+
+          - name: image-frontend
+            value: $(tt.params.image-frontend)
+
+          - name: image-backend
+            value: $(tt.params.image-backend)
+
+        workspaces:
+          - name: pvc-workspace
+            persistentVolumeClaim:
+              claimName: tekton-workspace-pvc

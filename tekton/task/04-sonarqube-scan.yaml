@@ -1,0 +1,36 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: sonarqube-scan
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: SONAR_HOST_URL
+      type: string
+      default: http://sonarqube:9000
+    - name: PROJECT_KEY
+      type: string
+      default: frontend-backend
+  steps:
+    - name: sonar-scan
+      image: sonarsource/sonar-scanner-cli:latest
+      workingDir: $(workspaces.pvc-workspace.path)
+      env:
+        - name: SONAR_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: sonarqube-token
+              key: token
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Starting SonarQube analysis..."
+        sonar-scanner \
+          -Dsonar.projectKey=$(params.PROJECT_KEY) \
+          -Dsonar.sources=backend,frontend \
+          -Dsonar.host.url=$(params.SONAR_HOST_URL) \
+          -Dsonar.login=$SONAR_TOKEN
+        echo "SonarQube scan completed"

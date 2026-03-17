@@ -1,0 +1,63 @@
+/* Buttons styles */
+.add-group-button {
+  background: #5b6bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background 0.15s;
+}
+.add-group-button:hover, .add-group-button:focus {
+  background: #3a47b8;
+}
+.back-button {
+  display: flex;
+  align-self: flex-end;
+  background: #23283a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background 0.15s;
+}
+.back-button:hover, .back-button:focus {
+  background: #181c24;
+}
+
+/* Reusable button styles */
+.btn {
+  background: #e0e0e0;
+  color: #23283a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover, .btn:focus {
+  background: #cfcfcf;
+}
+
+.btn-primary {
+  background: #5b6bff;
+  color: #fff;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: #3a47b8;
+}
+
+.btn-danger {
+  background: #b71c1c;
+  color: #fff;
+}
+.btn-danger:hover, .btn-danger:focus {
+  background: #7f1010;
+}

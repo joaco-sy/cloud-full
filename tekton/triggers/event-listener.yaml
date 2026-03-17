@@ -1,0 +1,16 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: EventListener
+metadata:
+  name: devsecops-listener
+  namespace: cicd
+
+spec:
+  serviceAccountName: tekton-triggers-sa
+
+  triggers:
+    - name: devsecops-trigger
+      bindings:
+        - ref: devsecops-binding
+
+      template:
+        ref: devsecops-template

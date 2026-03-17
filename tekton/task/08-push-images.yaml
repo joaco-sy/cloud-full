@@ -1,0 +1,45 @@
+---
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: push-image
+  namespace: cicd
+
+spec:
+  workspaces:
+    - name: pvc-workspace
+
+  params:
+    - name: IMAGE_FRONTEND
+      type: string
+      description: Frontend image name with tag
+
+    - name: IMAGE_BACKEND
+      type: string
+      description: Backend image name with tag
+
+  steps:
+    - name: push-images
+      image: quay.io/buildah/stable
+      securityContext:
+        privileged: true
+      script: |
+        #!/usr/bin/env bash
+        set -e
+
+        echo "Pushing frontend image to registry..."
+
+        buildah push \
+          --tls-verify=false \
+          $(params.IMAGE_FRONTEND) \
+          docker://$(params.IMAGE_FRONTEND)
+
+        echo "Pushing backend image to registry..."
+
+        buildah push \
+          --tls-verify=false \
+          $(params.IMAGE_BACKEND) \
+          docker://$(params.IMAGE_BACKEND)
+
+        echo "Images pushed successfully"

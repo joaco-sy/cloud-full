@@ -1,0 +1,5 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: dast-scan
+  namespace: cicd

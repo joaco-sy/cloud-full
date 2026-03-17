@@ -1,0 +1,47 @@
+.deleteBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.deleteBtnImg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  filter: invert(22%) sepia(96%) saturate(4600%) hue-rotate(-2deg) brightness(95%) contrast(102%);
+}
+.confirmPopup {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #23283a;
+  border-radius: 8px;
+  padding: 8px;
+  z-index: 10;
+  box-shadow: 0 2px 8px #0008;
+  min-width: 110px;
+}
+.confirmTitle {
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.confirmActions {
+  display: flex;
+  gap: 6px;
+}
+.confirmBtn {
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.confirm {
+  background: #e53935;
+  color: #fff;
+}
+.cancel {
+  background: #444;
+  color: #fff;
+}

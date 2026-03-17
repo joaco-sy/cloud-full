@@ -1,0 +1,31 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: sbom-gen
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: IMAGE_FRONTEND
+      type: string
+    - name: IMAGE_BACKEND
+      type: string
+  steps:
+    - name: build-frontend-image
+      image: anchore/syft:latest
+      securityContext:
+        privileged: true
+      workingDir: $(workspaces.pvc-workspace.path)
+      script: |
+        #!/usr/bin/env bash
+        set -e
+        echo "Generating SBOM for frontend image..."
+        syft $(params.IMAGE_FRONTEND) \
+          -o cyclonedx-json > sbom-frontend.json
+        echo "Generating SBOM for backend image..."
+        syft $(params.IMAGE_BACKEND) \
+          -o cyclonedx-json > sbom-backend.json
+        echo "Sbom generated successfully"
+        ls -lah

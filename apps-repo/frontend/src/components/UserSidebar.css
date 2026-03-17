@@ -1,0 +1,102 @@
+.balances-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.balances-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.balances-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+  tracking-tight: true;
+}
+
+.see-all-link {
+  color: #b700ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.see-all-link:hover {
+  color: #a300e6;
+  text-decoration: underline;
+}
+
+.balances-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.balance-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.balance-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.balance-info {
+  flex: 1;
+}
+
+.balance-name {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin: 0;
+  color: #fff;
+}
+
+.balance-group {
+  font-size: 0.75rem;
+  color: #8a9baa;
+  margin: 2px 0 0 0;
+}
+
+.balance-amount {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin: 0;
+  min-width: 80px;
+  text-align: right;
+}
+
+.balance-amount.positive {
+  color: #0bda76;
+}
+
+.balance-amount.negative {
+  color: #fa6f38;
+}
+
+.balance-amount.neutral {
+  color: #8a9baa;
+}
+
+.error-message {
+  color: #fa6f38;
+  padding: 16px;
+  background: #20242b;
+  border-radius: 8px;
+}

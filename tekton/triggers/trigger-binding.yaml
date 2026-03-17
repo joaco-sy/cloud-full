@@ -1,0 +1,15 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerBinding
+metadata:
+  name: devsecops-binding
+  namespace: cicd
+spec:
+  params:
+    - name: repo-url
+      value: $(body.repository.clone_url)
+
+    - name: image-frontend
+      value: docker.io/myrepo/frontend
+
+    - name: image-backend
+      value: docker.io/myrepo/backend

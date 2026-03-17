@@ -1,0 +1,42 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: image-signing
+  namespace: cicd
+spec:
+  workspaces:
+    - name: pvc-workspace
+  params:
+    - name: IMAGE_FRONTEND
+      type: string
+      description: Frontend container image
+    - name: IMAGE_BACKEND
+      type: string
+      description: Backend container image
+  steps:
+    - name: sign-images
+      image: ghcr.io/sigstore/cosign/cosign:v2.2.4
+      workingDir: $(workspaces.pvc-workspace.path)
+      env:
+        - name: COSIGN_PASSWORD
+          value: ""
+      volumeMounts:
+        - name: cosign-key
+          mountPath: /cosign
+      script: |
+        #!/usr/bin/env sh
+        set -e
+        echo "Signing frontend image..."
+        cosign sign \
+          --key /cosign/cosign.key \
+          $(params.IMAGE_FRONTEND)
+        echo "Signing backend image..."
+        cosign sign \
+          --key /cosign/cosign.key \
+          $(params.IMAGE_BACKEND)
+        echo "Images signed successfully"
+  volumes:
+    - name: cosign-key
+      secret:
+        secretName: cosign-key

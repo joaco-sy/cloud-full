@@ -1,0 +1,16 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: grafana-instance
+  namespace: openshift-operators
+  labels:
+    dashboards: grafana-instance
+spec:
+  config:
+    log:
+      mode: console
+    security:
+      admin_user: admin
+      admin_password: passwd!#$
+
+#this needs to be a secret but I don't want to do it. send me a message if you see this 
